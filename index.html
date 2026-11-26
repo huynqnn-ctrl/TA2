@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kiểm tra giữa kỳ – Tiếng Anh 2</title>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#fff; --ink:#1c2430; --muted:#5b6678; --line:#d5dbe6;
+  --brand:#1f4e9c; --brand-d:#173b78; --ok:#1d7a46; --warn:#b3261e; --sel:#e3edff; --pass:#fffdf3;
+  --top-h:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+input,textarea{font-size:16px}
+.hidden{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.narrow{max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0 0 4px}
+h2{font-size:1.1rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 12px}
+.rules ol{margin:6px 0 0;padding-left:20px}
+.rules li{margin:6px 0}
+.rules .danger{color:var(--warn);font-weight:600}
+label.f{display:block;margin:12px 0 4px;font-weight:600}
+.f-in{width:100%;min-height:46px;padding:10px 12px;border:1px solid #aab3c3;border-radius:8px;background:#fff;color:var(--ink)}
+.f-in:focus{outline:3px solid #9db9ee;border-color:var(--brand)}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn.danger{background:var(--warn);border-color:var(--warn)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.block{width:100%;margin-top:16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.err{color:var(--warn);margin:10px 0 0;font-weight:600;white-space:pre-line}
+.site-footer{text-align:center;color:var(--muted);font-size:.9rem;padding:8px 16px 28px}
+.site-footer a{color:var(--brand)}
+
+/* ---- top bar ---- */
+#topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.35rem;min-width:78px;padding:2px 8px;border-radius:8px;background:#eef3fb;color:var(--brand)}
+#timer.low{background:#fde8e6;color:var(--warn)}
+#progress{color:var(--muted);font-size:.8rem;flex:1;min-width:0;line-height:1.2}
+#topbar .btn{min-height:44px;padding:8px 10px;white-space:nowrap}
+
+/* ---- exam ---- */
+.part{margin:22px 0 6px;padding:8px 12px;background:var(--brand);color:#fff;border-radius:8px;font-size:1.05rem}
+.section{margin:14px 0 26px}
+.section>h3{margin:0 0 4px;font-size:1.05rem}
+.instr{margin:0 0 6px;color:var(--muted);font-style:italic}
+.split{display:block}
+.passage{position:sticky;top:var(--top-h);z-index:10;display:flex;flex-direction:column;background:var(--pass);
+  border:1px solid #e0d7a8;border-radius:10px;margin:8px 0 12px;max-height:38vh;max-height:38dvh}
+.passage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid #e8e0b5;flex:none}
+.passage-head b{font-size:.95rem}
+.passage-toggle{min-height:36px;padding:4px 10px;border:1px solid #c9bf86;background:#fff;border-radius:8px;cursor:pointer;color:#5a4f12}
+.passage-body{overflow:auto;padding:10px 12px;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.passage.collapsed .passage-body{display:none}
+.passage.collapsed{max-height:none}
+.passage p{margin:0 0 10px}
+.passage .ptitle{text-align:center;font-weight:700}
+.film b{display:block}
+@media (min-width:900px){
+  .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+  .passage{top:calc(var(--top-h) + 12px);max-height:calc(100vh - var(--top-h) - 28px);margin:0}
+  .passage-toggle{display:none}
+}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.q.done{border-color:#9bc3a9}
+.stem{margin:0 0 8px}
+.stem .n{font-weight:700;margin-right:4px}
+.notice{border:2px solid #333;border-radius:6px;padding:8px 12px;margin:0 0 10px;background:#fff;max-width:520px}
+.notice p{margin:2px 0}
+.notice .nt{font-weight:700;text-align:center}
+.notice.big{text-align:center;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opt{position:relative;display:flex;gap:10px;align-items:flex-start;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.opts.inline .opt{min-width:84px;align-items:center}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #8d97a9;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;background:#fff}
+.opt.sel{background:var(--sel);border-color:var(--brand)}
+.opt.sel .k{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt input:focus-visible+.k{outline:3px solid #9db9ee}
+.opt .t{padding-top:2px}
+.person{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+.person img{width:72px;height:auto;flex:none;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cmp{width:100%;min-height:76px;padding:10px 12px;border:1px solid #aab3c3;border-radius:8px;resize:vertical;line-height:1.4}
+.cmp:focus{outline:3px solid #9db9ee;border-color:var(--brand)}
+.arrow{font-weight:700;margin:4px 0}
+.letterbox{border:1px solid #aab3c3;border-radius:8px;padding:10px 12px;background:#fafafa;margin:6px 0 10px}
+.wc{color:var(--muted);font-size:.9rem;margin-top:4px}
+.note{margin:8px 0;padding:8px 10px;border-left:4px solid var(--warn);background:#fdf1f0}
+.endbar{text-align:center;padding:10px 0 40px}
+body.locked #exam-main{pointer-events:none}
+
+/* ---- nav panel ---- */
+#nav{position:fixed;z-index:40;right:0;left:0;bottom:0;max-height:70vh;background:#fff;border-top:2px solid var(--brand);
+  border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.2);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (min-width:700px){#nav{left:auto;width:420px;top:var(--top-h);bottom:auto;max-height:calc(100vh - var(--top-h));border-radius:0 0 0 12px;border:1px solid var(--line)}}
+#nav .nh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+#nav .nb{overflow:auto;padding:8px 14px 14px}
+#nav h4{margin:12px 0 6px;font-size:.9rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:46px;min-height:44px;padding:4px 8px;border:1px solid #aab3c3;background:#fff;border-radius:10px;cursor:pointer;font-weight:600}
+.chip.ans{background:#d9f0e1;border-color:#7fbd95}
+
+/* ---- modal / overlay ---- */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(15,25,45,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal h2{margin-top:0}
+.modal .btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.spin{width:34px;height:34px;border:4px solid #d5dbe6;border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;margin:8px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1c2430;color:#fff;padding:10px 16px;border-radius:10px;max-width:92%;text-align:center}
+
+/* ---- result ---- */
+.code{font-size:2rem;font-weight:800;letter-spacing:.08em;text-align:center;padding:14px;margin:12px 0;border:2px dashed var(--brand);border-radius:12px;background:#f2f6ff;word-break:break-all;user-select:all}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ================= MÀN HÌNH ĐĂNG NHẬP ================= -->
+<main id="screen-login" class="wrap narrow">
+  <div class="card">
+    <h1>Kiểm tra giữa kỳ – Tiếng Anh 2</h1>
+    <p class="sub">Học kỳ II, năm học 2026-2027 | Thời gian làm bài: 60 phút</p>
+  </div>
+
+  <section class="card rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">Quy định làm bài kiểm tra</h2>
+    <ol>
+      <li>Thời gian làm bài là 60 phút, tính bằng đồng hồ của máy chủ từ lúc bạn đăng nhập thành công. Hết giờ, bài được nộp tự động.</li>
+      <li>Mỗi MSSV chỉ có <b>một lượt</b> làm bài. Không tải lại trang, không đăng nhập lại. Nếu gặp sự cố, báo ngay giám thị.</li>
+      <li class="danger">Không rời khỏi trang này khi đang làm bài: chuyển tab, chuyển ứng dụng, thoát trình duyệt, khóa màn hình hoặc tải lại trang đều khiến bài bị thu tự động ngay lập tức. Phần đã làm vẫn được chấm.</li>
+      <li>Không sử dụng tài liệu, không trao đổi với người khác. Tắt thông báo và chế độ tự khóa màn hình trước khi bắt đầu.</li>
+      <li>Phần trắc nghiệm được chấm tự động, phần viết được giảng viên chấm tay. Sau khi nộp, màn hình chỉ hiện <b>Mã xác nhận</b>; hãy chụp màn hình hoặc ghi lại mã này.</li>
+      <li>Dùng mạng ổn định và pin đủ cho cả buổi kiểm tra.</li>
+    </ol>
+  </section>
+
+  <form id="login-form" class="card" novalidate autocomplete="off">
+    <h2>Thông tin đăng nhập</h2>
+    <div class="row2">
+      <div>
+        <label class="f" for="in-mid">Họ và tên lót</label>
+        <input class="f-in" id="in-mid" maxlength="60" autocomplete="off" required>
+      </div>
+      <div>
+        <label class="f" for="in-first">Tên</label>
+        <input class="f-in" id="in-first" maxlength="30" autocomplete="off" required>
+      </div>
+    </div>
+    <label class="f" for="in-id">MSSV (12 chữ số)</label>
+    <input class="f-in" id="in-id" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" required>
+    <label class="f" for="in-class">Lớp</label>
+    <input class="f-in" id="in-class" maxlength="30" autocomplete="off" required>
+    <label class="check"><input type="checkbox" id="in-agree"><span>Tôi đã đọc và đồng ý với quy định làm bài kiểm tra.</span></label>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn block" id="btn-start" type="submit">Bắt đầu làm bài</button>
+  </form>
+  <div class="site-footer"></div>
+</main>
+
+<!-- ================= MÀN HÌNH KHÔI PHỤC BÀI CHƯA GỬI ================= -->
+<main id="screen-recover" class="wrap narrow hidden">
+  <div class="card center">
+    <h1>Gửi lại bài làm đã lưu</h1>
+    <div class="spin" id="rec-spin"></div>
+    <p id="rec-msg">Đang gửi bài làm chưa được ghi nhận từ lần trước…</p>
+    <button class="btn" id="rec-retry" type="button">Thử lại</button>
+  </div>
+</main>
+
+<!-- ================= MÀN HÌNH LÀM BÀI ================= -->
+<div id="screen-exam" class="hidden">
+  <div id="topbar">
+    <div id="timer" aria-live="off">60:00</div>
+    <div id="progress"></div>
+    <button class="btn ghost" id="btn-nav" type="button">Câu hỏi</button>
+    <button class="btn" id="btn-submit" type="button">Nộp bài</button>
+  </div>
+  <main id="exam-main" class="wrap"></main>
+  <div class="endbar"><button class="btn" id="btn-submit2" type="button">Nộp bài</button></div>
+</div>
+
+<!-- ================= MÀN HÌNH KẾT QUẢ ================= -->
+<main id="screen-result" class="wrap narrow hidden">
+  <div class="card center">
+    <h1 id="res-title">Bài làm đã được ghi nhận</h1>
+    <p id="res-msg" class="sub"></p>
+    <div id="res-codewrap">
+      <div>Mã xác nhận của bạn</div>
+      <div class="code" id="res-code"></div>
+      <button class="btn ghost" id="btn-copy" type="button">Sao chép mã</button>
+    </div>
+    <p class="sub" style="margin-top:16px">Hãy chụp màn hình hoặc ghi lại mã này và báo giám thị. Điểm sẽ được công bố sau khi chấm xong.</p>
+  </div>
+  <div class="site-footer"></div>
+</main>
+
+<div id="nav" class="hidden" role="dialog" aria-label="Danh sách câu hỏi">
+  <div class="nh"><b>Chuyển nhanh đến câu</b><button class="btn ghost" id="nav-close" type="button" style="min-height:40px;padding:6px 12px">Đóng</button></div>
+  <div class="nb" id="nav-body"></div>
+</div>
+<div id="layer"></div>
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+/* ======================================================================
+ * CẤU HÌNH
+ * ====================================================================== */
+const API_URL = "https://script.google.com/macros/s/AKfycbz7lRwVGbgmkP0EqEcRG1P9D-3o7cXjz9RTTNg52h7q52K1TR_w2vOxlp4wHvKXpE3p/exec";   // Link /exec của Google Apps Script Web App
+
+const COURSE = "Tiếng Anh 2";
+const TERM = "II – 2026-2027";
+const EMAIL = "huynqnn@ldxh.edu.vn";
+const PENDING_KEY = "quiz_pending_v1";
+const FETCH_TIMEOUT_MS = 25000;
+const RETRY_EVERY_MS = 5000;
+
+/* ======================================================================
+ * TIỆN ÍCH DOM
+ * ====================================================================== */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  (function add(list) {
+    list.forEach(c => {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) add(c);
+      else n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+  })(kids);
+  return n;
+}
+const isNarrow = () => window.matchMedia("(max-width: 899px)").matches;
+
+/* ======================================================================
+ * TRẠNG THÁI
+ * ====================================================================== */
+const S = {
+  phase: "login",          // login | recover | exam | submitting | done
+  token: null, deadline: 0, offset: 0,
+  exam: null, items: [], answers: {},
+  submitting: false, inFlight: false, pending: null,
+  blurCount: 0, blurTimes: [], startClient: 0,
+  tick: null, retry: null, toastTimer: null, warned5: false, warned1: false
+};
+
+/* ======================================================================
+ * GỌI MÁY CHỦ
+ * ====================================================================== */
+function fail(code, message) { return { ok: false, code, message }; }
+
+async function callApi(action, payload, opts) {
+  opts = opts || {};
+  if (!API_URL) return fail("NO_API", "Trang chưa được cấu hình đường dẫn máy chủ (API_URL). Hãy báo giám thị.");
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), opts.timeout || FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, payload }),
+      signal: ctl.signal,
+      keepalive: !!opts.keepalive,
+      credentials: "omit"
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) {
+      return fail("NOT_JSON", "Máy chủ trả về dữ liệu không đúng định dạng (có thể chưa cấp quyền, sai đường dẫn /exec hoặc Google đang lỗi). Hãy báo giám thị.");
+    }
+    if (!data || typeof data !== "object") return fail("NOT_JSON", "Máy chủ trả về dữ liệu không đúng định dạng. Hãy báo giám thị.");
+    return data;
+  } catch (e) {
+    if (e && e.name === "AbortError") return fail("TIMEOUT", "Máy chủ phản hồi quá lâu. Kiểm tra kết nối mạng.");
+    return fail("NETWORK", "Không kết nối được máy chủ. Kiểm tra kết nối mạng.");
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ======================================================================
+ * MÀN HÌNH, CHÂN TRANG, THÔNG BÁO
+ * ====================================================================== */
+function showScreen(name) {
+  ["login", "recover", "exam", "result"].forEach(n => $("#screen-" + n).classList.toggle("hidden", n !== name));
+  window.scrollTo(0, 0);
+}
+function buildFooters() {
+  $$(".site-footer").forEach(f => {
+    f.textContent = COURSE + " | Học kỳ: " + TERM + " Instructor: Prepared by ";
+    f.appendChild(el("a", { href: "mailto:" + EMAIL, text: EMAIL }));
+  });
+}
+function toast(msg, ms) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(S.toastTimer);
+  S.toastTimer = setTimeout(() => t.classList.add("hidden"), ms || 3500);
+}
+function closeLayer() { $("#layer").textContent = ""; }
+function modal(opts) {
+  closeLayer();
+  const btns = (opts.buttons || []).map(b => {
+    const bt = el("button", { class: "btn " + (b.kind || ""), type: "button", text: b.label });
+    bt.addEventListener("click", () => { if (b.close !== false) closeLayer(); if (b.onClick) b.onClick(); });
+    return bt;
+  });
+  const box = el("div", { class: "modal", role: "dialog", "aria-modal": "true" },
+    el("h2", { text: opts.title || "" }),
+    opts.body instanceof Node ? opts.body : el("p", { text: opts.body || "", style: "white-space:pre-line" }),
+    btns.length ? el("div", { class: "btns" }, btns) : null);
+  $("#layer").appendChild(el("div", { class: "scrim" }, box));
+  if (btns.length) btns[btns.length - 1].focus();
+}
+function overlay(title, msg, spin) {
+  closeLayer();
+  $("#layer").appendChild(el("div", { class: "scrim" },
+    el("div", { class: "modal center" },
+      el("h2", { text: title }), spin ? el("div", { class: "spin" }) : null,
+      el("p", { id: "ov-msg", text: msg, style: "white-space:pre-line" }))));
+}
+function setOverlayMsg(msg) { const m = $("#ov-msg"); if (m) m.textContent = msg; }
+
+/* ======================================================================
+ * ĐĂNG NHẬP
+ * ====================================================================== */
+function initLogin() {
+  $("#in-id").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12); });
+  $("#login-form").addEventListener("submit", onLogin);
+}
+async function onLogin(e) {
+  e.preventDefault();
+  const err = $("#login-err"); err.textContent = "";
+  const mid = $("#in-mid").value.trim().replace(/\s+/g, " ");
+  const first = $("#in-first").value.trim().replace(/\s+/g, " ");
+  const sid = $("#in-id").value.trim();
+  const cls = $("#in-class").value.trim().replace(/\s+/g, " ");
+  if (!mid || !first) { err.textContent = "Vui lòng nhập đầy đủ Họ và tên lót và Tên."; return; }
+  if (!/^\d{12}$/.test(sid)) { err.textContent = "MSSV phải gồm đúng 12 chữ số."; return; }
+  if (!cls) { err.textContent = "Vui lòng nhập Lớp."; return; }
+  if (!$("#in-agree").checked) { err.textContent = "Bạn cần đồng ý với quy định làm bài kiểm tra."; return; }
+
+  const btn = $("#btn-start"); btn.disabled = true; btn.textContent = "Đang đăng nhập…";
+  // startExam KHÔNG tự thử lại, để tránh báo trùng MSSV nhầm
+  const res = await callApi("startExam", { middleName: mid, firstName: first, studentId: sid, className: cls });
+  btn.disabled = false; btn.textContent = "Bắt đầu làm bài";
+  if (!res || !res.ok) {
+    let m = (res && res.message) || "Không đăng nhập được.";
+    if (res && (res.code === "NETWORK" || res.code === "TIMEOUT"))
+      m += "\nNếu bấm lại mà báo MSSV đã có lượt làm bài, hãy báo giám thị để được cấp lại lượt.";
+    err.textContent = m;
+    return;
+  }
+  beginExam(res);
+}
+
+/* ======================================================================
+ * DỰNG ĐỀ
+ * ====================================================================== */
+function beginExam(res) {
+  S.token = res.token;
+  S.offset = Number(res.serverTime) - Date.now();
+  S.deadline = Number(res.startTime) + Number(res.durationSec) * 1000;
+  S.exam = res.exam;
+  S.startClient = Date.now() + S.offset;
+  S.items = [];
+  S.exam.sections.forEach(sec => sec.items.forEach(it => S.items.push(it)));
+  S.answers = {};
+  renderExam();
+  S.phase = "exam";
+  showScreen("exam");
+  syncTopHeight();
+  updateProgress();
+  S.tick = setInterval(onTick, 250);
+  onTick();
+  window.addEventListener("blur", onBlur);
+}
+
+function renderExam() {
+  const main = $("#exam-main"); main.textContent = "";
+  S.exam.sections.forEach(sec => {
+    if (sec.part) main.appendChild(el("h2", { class: "part", text: sec.part }));
+    const box = el("section", { class: "section" });
+    box.appendChild(el("h3", { text: sec.title }));
+    const ins = Array.isArray(sec.instruction) ? sec.instruction : (sec.instruction ? [sec.instruction] : []);
+    if (sec.intro) box.appendChild(el("p", { text: sec.intro }));
+    if (sec.box) box.appendChild(el("div", { class: "letterbox", text: sec.box }));
+    ins.forEach(t => box.appendChild(el("p", { class: "instr", text: t })));
+    if (sec.note) box.appendChild(el("div", { class: "note" }, el("b", { text: "NOTE: " }), sec.note));
+
+    const qs = el("div", { class: "qs" });
+    sec.items.forEach(it => qs.appendChild(renderItem(it)));
+    if (sec.passage) {
+      const split = el("div", { class: "split" });
+      split.appendChild(renderPassage(sec.passage));
+      split.appendChild(qs);
+      box.appendChild(split);
+    } else {
+      box.appendChild(qs);
+    }
+    main.appendChild(box);
+  });
+  buildNav();
+}
+
+function renderPassage(p) {
+  const body = el("div", { class: "passage-body" });
+  if (p.title) body.appendChild(el("p", { class: "ptitle", text: p.title }));
+  (p.paragraphs || []).forEach(t => body.appendChild(el("p", { text: t })));
+  (p.blocks || []).forEach(b => body.appendChild(el("p", { class: "film" }, el("b", { text: b.k + ". " + b.h }), b.t)));
+  const tog = el("button", { class: "passage-toggle", type: "button", text: "Thu gọn", "aria-expanded": "true" });
+  const box = el("aside", { class: "passage" }, el("div", { class: "passage-head" }, el("b", { text: p.head || "Reading text" }), tog), body);
+  tog.addEventListener("click", () => {
+    const c = box.classList.toggle("collapsed");
+    tog.textContent = c ? "Mở bài đọc" : "Thu gọn";
+    tog.setAttribute("aria-expanded", c ? "false" : "true");
+  });
+  return box;
+}
+
+function renderItem(it) {
+  const q = el("div", { class: "q", id: "q-" + it.id });
+  if (it.kind === "mc" || it.kind === "match") {
+    if (it.notice) {
+      const n = el("div", { class: "notice" + (it.notice.big ? " big" : "") });
+      if (it.notice.title) n.appendChild(el("p", { class: "nt", text: it.notice.title }));
+      it.notice.lines.forEach(l => n.appendChild(el("p", { text: l })));
+      q.appendChild(n);
+    }
+    if (it.kind === "match") {
+      q.appendChild(el("div", { class: "person" },
+        it.img ? el("img", { src: it.img, alt: "" }) : null,
+        el("div", { class: "stem" }, el("span", { class: "n", text: it.label + "." }), it.stem)));
+    } else {
+      q.appendChild(el("div", { class: "stem" }, el("span", { class: "n", text: it.label + "." }), it.stem || ""));
+    }
+    q.appendChild(renderOptions(it));
+  } else if (it.kind === "complete") {
+    q.appendChild(el("div", { class: "stem" }, el("span", { class: "n", text: it.label + "." }), it.stem));
+    q.appendChild(el("div", { class: "arrow", text: "\u2192 " + it.prefix + " …" }));
+    const ta = el("textarea", { class: "cmp", rows: "2", maxlength: "400", id: "t-" + it.id, "aria-label": "Câu " + it.label + ": viết tiếp sau \u201C" + it.prefix + "\u201D", autocomplete: "off", autocapitalize: "sentences", spellcheck: "false" });
+    ta.addEventListener("input", () => setAnswer(it.id, ta.value));
+    q.appendChild(ta);
+  } else if (it.kind === "letter") {
+    const ta = el("textarea", { class: "cmp", rows: "10", maxlength: "4000", id: "t-" + it.id, style: "min-height:240px", "aria-label": "Nội dung thư gửi Jenna", autocomplete: "off", spellcheck: "false" });
+    const wc = el("div", { class: "wc", id: "wc-" + it.id, text: "Số từ: 0 (yêu cầu khoảng 100 từ)" });
+    ta.addEventListener("input", () => {
+      setAnswer(it.id, ta.value);
+      wc.textContent = "Số từ: " + countWords(ta.value) + " (yêu cầu khoảng 100 từ)";
+    });
+    q.appendChild(ta); q.appendChild(wc);
+  }
+  return q;
+}
+function countWords(s) { return (s.trim().match(/\S+/g) || []).length; }
+
+function renderOptions(it) {
+  const wrap = el("div", { class: "opts" + (it.inline ? " inline" : ""), role: "radiogroup" });
+  it.options.forEach(o => {
+    const id = "o-" + it.id + "-" + o.k;
+    const inp = el("input", { type: "radio", name: "q" + it.id, value: o.k, id });
+    const label = el("label", { class: "opt", for: id }, inp, el("span", { class: "k", text: o.k }),
+      (o.h || o.t) ? el("span", { class: "t" }, o.h ? [el("b", { text: o.h }), el("br"), o.t] : o.t) : null);
+    inp.addEventListener("change", () => {
+      $$(".opt", wrap).forEach(x => x.classList.remove("sel"));
+      label.classList.add("sel");
+      setAnswer(it.id, o.k);
+    });
+    wrap.appendChild(label);
+  });
+  return wrap;
+}
+
+/* ======================================================================
+ * TRẢ LỜI, TIẾN ĐỘ, DANH SÁCH CHUYỂN NHANH
+ * ====================================================================== */
+function isAnswered(id) {
+  const v = S.answers[id];
+  return typeof v === "string" && v.trim().length > 0;
+}
+function setAnswer(id, v) {
+  S.answers[id] = v;
+  const done = isAnswered(id);
+  const q = document.getElementById("q-" + id); if (q) q.classList.toggle("done", done);
+  const chip = document.getElementById("chip-" + id); if (chip) chip.classList.toggle("ans", done);
+  updateProgress();
+}
+function updateProgress() {
+  const n = S.items.filter(it => isAnswered(it.id)).length;
+  $("#progress").textContent = "Đã làm " + n + "/" + S.items.length;
+}
+function chipLabel(it) {
+  if (it.kind === "complete") return "W" + it.label;
+  if (it.kind === "letter") return "Thư";
+  return it.label;
+}
+function buildNav() {
+  const body = $("#nav-body"); body.textContent = "";
+  S.exam.sections.forEach(sec => {
+    body.appendChild(el("h4", { text: (sec.part ? sec.part + " – " : "") + sec.title }));
+    const chips = el("div", { class: "chips" });
+    sec.items.forEach(it => {
+      const c = el("button", { class: "chip", type: "button", id: "chip-" + it.id, text: chipLabel(it), "aria-label": "Đến câu " + chipLabel(it) });
+      c.addEventListener("click", () => { closeNav(); goTo(it.id); });
+      chips.appendChild(c);
+    });
+    body.appendChild(chips);
+  });
+}
+function openNav() { $("#nav").classList.remove("hidden"); }
+function closeNav() { $("#nav").classList.add("hidden"); }
+
+function goTo(id) {
+  const q = document.getElementById("q-" + id); if (!q) return;
+  let off = $("#topbar").offsetHeight + 8;
+  const sec = q.closest(".section");
+  const ps = sec && sec.querySelector(".passage");
+  if (ps && isNarrow()) off += ps.offsetHeight;   // bài đọc dính phía trên trên điện thoại
+  q.style.scrollMarginTop = off + "px";
+  q.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function syncTopHeight() {
+  document.documentElement.style.setProperty("--top-h", $("#topbar").offsetHeight + "px");
+}
+
+/* ======================================================================
+ * ĐỒNG HỒ (giờ server = giờ máy + độ lệch)
+ * ====================================================================== */
+const serverNow = () => Date.now() + S.offset;
+function onTick() {
+  if (S.phase !== "exam") return;
+  const left = Math.max(0, S.deadline - serverNow());
+  const s = Math.ceil(left / 1000);
+  const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+  const t = $("#timer");
+  t.textContent = mm + ":" + ss;
+  t.classList.toggle("low", s <= 300);
+  if (s <= 300 && !S.warned5) { S.warned5 = true; toast("Còn 5 phút."); }
+  if (s <= 60 && !S.warned1) { S.warned1 = true; toast("Còn 1 phút."); }
+  if (left <= 0) doSubmit("timeup");
+}
+
+/* ======================================================================
+ * NỘP BÀI
+ * ====================================================================== */
+function confirmSubmit() {
+  if (S.phase !== "exam") return;
+  const mcItems = S.items.filter(i => i.kind === "mc" || i.kind === "match");
+  const wrItems = S.items.filter(i => i.kind === "complete" || i.kind === "letter");
+  const mcDone = mcItems.filter(i => isAnswered(i.id)).length;
+  const wrDone = wrItems.filter(i => isAnswered(i.id)).length;
+  const lines = ["Trắc nghiệm: đã trả lời " + mcDone + "/" + mcItems.length + " câu.",
+    "Phần viết: đã làm " + wrDone + "/" + wrItems.length + " mục."];
+  const miss = (mcItems.length - mcDone) + (wrItems.length - wrDone);
+  lines.push(miss > 0 ? "Còn " + miss + " câu chưa trả lời." : "Bạn đã trả lời tất cả các câu.");
+  lines.push("Sau khi nộp, bạn không thể sửa bài.");
+  modal({
+    title: "Nộp bài?", body: lines.join("\n"),
+    buttons: [{ label: "Quay lại làm bài", kind: "ghost" }, { label: "Nộp bài", kind: "danger", onClick: () => doSubmit("manual") }]
+  });
+}
+
+function lockUI() {
+  document.body.classList.add("locked");
+  $$("#exam-main input, #exam-main textarea").forEach(x => { x.disabled = true; });
+  ["btn-submit", "btn-submit2", "btn-nav"].forEach(id => { $("#" + id).disabled = true; });
+  closeNav();
+}
+
+function savePending(p) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(p)); } catch (e) { /* bỏ qua */ } }
+function loadPending() {
+  try {
+    const raw = localStorage.getItem(PENDING_KEY); if (!raw) return null;
+    const p = JSON.parse(raw);
+    return (p && p.payload && p.payload.token) ? p : null;
+  } catch (e) { return null; }
+}
+function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) { /* bỏ qua */ } }
+
+function doSubmit(reason) {
+  if (S.submitting || S.phase !== "exam") return;
+  S.submitting = true; S.phase = "submitting";
+  clearInterval(S.tick);
+  window.removeEventListener("blur", onBlur);
+  lockUI();
+  const answers = {};
+  Object.keys(S.answers).forEach(k => { if (typeof S.answers[k] === "string") answers[k] = S.answers[k]; });
+  S.pending = {
+    savedAt: Date.now(),
+    payload: { token: S.token, answers, reason, blur: { count: S.blurCount, times: S.blurTimes.slice(0, 30) } }
+  };
+  savePending(S.pending);       // giữ bản sao trong bộ nhớ và localStorage cho tới khi server xác nhận
+  const leaving = (reason === "visibility" || reason === "pagehide");
+  const msg = reason === "timeup" ? "Hết giờ. Đang nộp bài…"
+    : leaving ? "Bài đã bị thu tự động vì rời khỏi trang. Đang gửi bài…" : "Đang nộp bài…";
+  overlay(leaving ? "Bài bị thu tự động" : "Nộp bài", msg, true);
+  trySend(leaving);
+  clearInterval(S.retry);
+  S.retry = setInterval(() => trySend(false), RETRY_EVERY_MS);
+}
+
+async function trySend(keepalive) {
+  if (!S.pending || S.inFlight) return;
+  S.inFlight = true;
+  const res = await callApi("submitExam", S.pending.payload, { keepalive: !!keepalive });
+  S.inFlight = false;
+  if (res && res.ok) {
+    clearPending(); clearInterval(S.retry); S.pending = null;
+    S.phase = "done";
+    showResult(res);
+    return;
+  }
+  const permanent = res && (res.code === "BAD_TOKEN" || res.code === "BAD_REQUEST" || res.code === "NO_SPREADSHEET");
+  if (permanent) {
+    clearInterval(S.retry); clearPending(); S.pending = null;
+    if (S.phase === "recover") { showScreen("login"); S.phase = "login"; return; }
+    setOverlayMsg((res.message || "Không gửi được bài.") + "\nHãy báo giám thị ngay, đừng đóng trang này.");
+    return;
+  }
+  const m = "Chưa gửi được bài (" + ((res && res.message) || "lỗi kết nối") + ").\nĐang tự động thử lại. Hãy giữ nguyên trang này.";
+  if (S.phase === "recover") $("#rec-msg").textContent = m; else setOverlayMsg(m);
+}
+
+function showResult(res) {
+  closeLayer(); closeNav();
+  S.phase = "done";
+  document.body.classList.remove("locked");
+  const st = res.status;
+  let msg = "Bài làm của bạn đã được hệ thống ghi nhận.";
+  if (st === "Violation") msg = "Bài làm bị thu tự động do rời khỏi trang. Phần bạn đã làm vẫn được ghi nhận và chấm.";
+  else if (st === "Timed out") msg = "Bài làm được ghi nhận sau thời gian quy định. Phần đã nhận được vẫn được chấm; giảng viên sẽ xem xét.";
+  $("#res-msg").textContent = msg;
+  const code = res.code || "";
+  $("#res-codewrap").classList.toggle("hidden", !code);
+  $("#res-code").textContent = code;
+  if (!code) $("#res-msg").textContent = "Lượt làm bài này đã được đóng, chưa có Mã xác nhận. Hãy báo giám thị.";
+  showScreen("result");
+}
+
+/* ======================================================================
+ * SỰ KIỆN RỜI TRANG
+ * ====================================================================== */
+function onLeave(reason) {
+  if (S.phase === "exam") doSubmit(reason);
+}
+function onBlur() {
+  if (S.phase !== "exam") return;      // blur chỉ ghi nhật ký, KHÔNG thu bài
+  S.blurCount++;
+  if (S.blurTimes.length < 30) S.blurTimes.push(Math.round((serverNow() - S.startClient) / 1000));
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") onLeave("visibility");
+  else if (S.pending) trySend(false);
+});
+window.addEventListener("pagehide", () => onLeave("pagehide"));
+window.addEventListener("online", () => { if (S.pending) trySend(false); });
+window.addEventListener("resize", syncTopHeight);
+
+/* ======================================================================
+ * KHÔI PHỤC BÀI CHƯA GỬI KHI MỞ LẠI TRANG
+ * ====================================================================== */
+function startRecovery(p) {
+  S.pending = p; S.phase = "recover";
+  showScreen("recover");
+  $("#rec-retry").onclick = () => { $("#rec-msg").textContent = "Đang gửi lại…"; trySend(false); };
+  trySend(false);
+  clearInterval(S.retry);
+  S.retry = setInterval(() => trySend(false), RETRY_EVERY_MS);
+}
+
+/* ======================================================================
+ * KHỞI ĐỘNG
+ * ====================================================================== */
+function init() {
+  buildFooters();
+  initLogin();
+  $("#btn-nav").addEventListener("click", () => $("#nav").classList.contains("hidden") ? openNav() : closeNav());
+  $("#nav-close").addEventListener("click", closeNav);
+  $("#btn-submit").addEventListener("click", confirmSubmit);
+  $("#btn-submit2").addEventListener("click", confirmSubmit);
+  $("#btn-copy").addEventListener("click", async () => {
+    const c = $("#res-code").textContent;
+    try { await navigator.clipboard.writeText(c); toast("Đã sao chép mã."); }
+    catch (e) { toast("Không sao chép được. Hãy chụp màn hình mã này."); }
+  });
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncTopHeight).observe($("#topbar"));
+  const p = loadPending();
+  if (p) startRecovery(p); else showScreen("login");
+}
+init();
+</script>
+</body>
+</html>
